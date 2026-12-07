@@ -17,7 +17,7 @@ export XDG_PICTURES_DIR="$HOME/Pictures/Screenshots"
 export PATH=$HOME/.istioctl/bin:$PATH
 export PATH=$PATH:/Users/heje/.local/bin/jdt-language-server-latest/bin
 export PATH=~/.local/share/coursier/bin:$PATH
-export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:/Users/heikmike/go/bin
 export PATH=$PATH:/home/heikmike/.local/bin
 export PATH=$PATH:/usr/local/texlive/2023/bin/x86_64-linux
 export PATH=$PATH:/home/heikmike/.dotnet/tools
@@ -217,12 +217,9 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 
-. "$HOME/.local/bin/env"
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
 export PATH="/opt/homebrew/opt/postgresql@18/bin:$PATH"
 
-# For Node Version Manager, not sure what it does
-# Arch linux documentation recommendation
-. /usr/share/nvm/init-nvm.sh
+. "$HOME/.local/bin/env"

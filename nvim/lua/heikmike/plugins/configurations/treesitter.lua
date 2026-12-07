@@ -1,35 +1,25 @@
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all" (the five listed parsers should always be installed)
-  -- ensure_installed = "all",
+local treesitter = require("nvim-treesitter")
 
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
+treesitter.setup({})
 
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = false,
+local lua_highlights = vim.api.nvim_get_runtime_file("queries/lua/highlights.scm", false)[1]
+if lua_highlights then
+  local query = table.concat(vim.fn.readfile(lua_highlights), "\n")
+  query = query:gsub("%(binary_expression\n%s+operator: _ @operator%)\n\n", "")
+  query = query:gsub("%(unary_expression\n%s+operator: _ @operator%)\n\n", "")
+  vim.treesitter.query.set("lua", "highlights", query)
+end
 
-  -- List of parsers to ignore installing (for "all")
-  ignore_install = {"smali", "luadoc", "objc"},
+local treesitter_group = vim.api.nvim_create_augroup("heikmike_treesitter", { clear = true })
 
-  fold = {
-    enable = true,
-  },
-
-  ---- If you need to change the installation directory of the parsers (see -> Advanced Setup)
-  -- parser_install_dir = "/some/path/to/store/parsers", -- Remember to run vim.opt.runtimepath:append("/some/path/to/store/parsers")!
-
-  highlight = {
-    enable = true,
-
-    disable = function(lang, buf)
-        local max_filesize = 100 * 1024 -- 100 KB
-        local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-        if ok and stats and stats.size > max_filesize then
-            return true
-        end
-    end,
-
-    additional_vim_regex_highlighting = false,
-  },
-}
+vim.api.nvim_create_autocmd("FileType", {
+  group = treesitter_group,
+  callback = function(args)
+    local language = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+    if language and vim.list_contains(treesitter.get_installed(), language) then
+      vim.treesitter.start(args.buf, language)
+      vim.wo.foldmethod = "expr"
+      vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    end
+  end,
+})

@@ -174,6 +174,9 @@ return {
   { 'Pocco81/auto-save.nvim' },
   {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
     config = function()
       require("heikmike.plugins.configurations.treesitter")
     end,

@@ -15,6 +15,7 @@ require("heikmike.lsp.scala")
 require("heikmike.lsp.cpp")
 require("heikmike.lsp.sql")
 require("heikmike.lsp.caddy")
+require("heikmike.lsp.rust")
 
 local vim = vim
 local bind = vim.keymap.set
