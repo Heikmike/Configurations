@@ -1,1 +1,0 @@
-require("heikmike.custom.paste")

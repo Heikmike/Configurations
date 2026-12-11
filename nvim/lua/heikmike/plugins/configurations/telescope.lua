@@ -4,7 +4,7 @@ local opts = { noremap = true, silent = true }
 local actions = require('telescope.actions')
 local telescope = require("telescope")
 
-require('telescope').setup {
+telescope.setup {
   defaults = {
     color_devicons = true,
 
@@ -21,8 +21,21 @@ require('telescope').setup {
     }
   },
   pickers = {},
-  extensions = {}
+  extensions = {
+    ["ui-select"] = {
+      require("telescope.themes").get_dropdown {}
+    }
+  }
 }
+
+-- Load the exetensions
+local extensions = {
+  'dap',
+  'ui-select',
+}
+for _, extension in ipairs(extensions) do
+  telescope.load_extension(extension)
+end
 
 local function getVisualSelection()
   vim.cmd('noau normal! "vy"')
